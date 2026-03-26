@@ -114,3 +114,28 @@ A map with the following structure is returned. Please notice that map contains 
  :ball-holder {player10}
  :log {:home [] :away []}}
 ```
+
+### 4. wrap-return
+
+This function wraps provided arguments into return map that is after used for program flow.
+
+### Parameters
+```markdown
+ Name             Type    Description                        
+                
+ new-state        map     Match map created after one event in game simulation is finished                     
+ duration         float   Time duration of game event that occured in seconds                  
+```
+#### New-state structure
+Structure of this map is same as return value of 3. make-match function
+
+### Function call
+
+```clojure
+(wrap-return new-state 4.32)
+```
+### Return value
+A map with the following structure is returned.
+```markdown
+{:new-state new-state :event-duration duration}
+```
