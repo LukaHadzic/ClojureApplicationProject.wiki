@@ -41,6 +41,7 @@ A map with the following structure is returned. Please notice that map contains 
 :speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
 :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
 ```
+
 ### 2. make-team
 
 Creates a team map with informations about team name, formation, players in zones, empty map of kicked players by default.
@@ -81,4 +82,35 @@ A map with the following structure is returned. Please notice that map contains 
 :midfield [player6 player7 player8]
 :attack [player9 player10 player11]}}
 :kicked-players {}}
+```
+
+### 3. make-match
+
+Creates a match map with all informations needed for game-simulation.
+
+### Parameters
+```markdown
+ Name            Type    Description                        
+
+ home            map     Home team map                   
+ away            map     Away team map                            
+```
+### Function call
+
+```clojure
+(make-match home-team-map away-team-map)
+```
+
+### Return value
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating time, distinguishing different states and calculating team-stats:
+```markdown
+{:home {:team home :goals 0}
+ :away {:team away :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {}
+ :log {:home [] :away []}}
 ```
