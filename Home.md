@@ -6,7 +6,7 @@ Functions in this namespace are used to do other, important but common things.
 
 ### 1. make-player
 
-Creates a player map with detailed football attributes and initialized match statistics.```
+Creates a player map with detailed football attributes and initialized match statistics.
 
 ### Parameters
 ```markdown
@@ -33,11 +33,52 @@ Creates a player map with detailed football attributes and initialized match sta
 ```clojure
 (make-player 13 "Dani Alves" 85 10 80 82 75 10 10 78 84 72 70 88 72)
 ```
-### Returns
+### Return value
 A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating player stats:
 ```markdown
 {:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
 :handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
 :speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
 :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+### 2. make-team
+
+Creates a team map with informations about team name, formation, players in zones, empty map of kicked players by default.
+
+### Parameters
+```markdown
+ Name             Type    Description                        
+                
+ name             string  Player name                        
+ players-in-zones map     Map of zones and players                   
+```
+#### Players-in-zones map structure
+```markdown
+{:zone [players-in-zone]}
+
+Example: 
+{:goalkeeper [player1]
+:defense [player2 player3]
+...}
+Where player1, player2, player3, ... are maps, created with make-player function
+```
+### Function call
+
+```clojure
+(make-team "Real Madrid" 
+{:goalkeeper [player1]
+ :defense [player2 player3 player4 player5]
+ :midfield [player6 player7 player8]
+ :attack [player9 player10 player11]})
+```
+### Return value
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for storing kicked players and keeping information about initial formation.
+```markdown
+{:name "Real Madrid" 
+:formation {:goalkeeper 1 :defense 4 :midfield 3 :attack 3} 
+:players {:goalkeeper [player1]
+:defense [player2 player3 player4 player5]
+:midfield [player6 player7 player8]
+:attack [player9 player10 player11]}}
+:kicked-players {}}
 ```
