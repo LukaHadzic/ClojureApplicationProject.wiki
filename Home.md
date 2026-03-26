@@ -90,10 +90,10 @@ Creates a match map with all informations needed for game-simulation.
 
 ### Parameters
 ```markdown
- Name            Type    Description                        
+ Name    Type    Description                        
 
- home            map     Home team map                   
- away            map     Away team map                            
+ home-team    map     Home team map made with function make-team                   
+ away-team    map     Away team map made with function make-team                            
 ```
 ### Function call
 
@@ -102,15 +102,15 @@ Creates a match map with all informations needed for game-simulation.
 ```
 
 ### Return value
-A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating time, distinguishing different states and calculating team-stats:
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating time, distinguishing different states and calculating team-stats. Also, notice that player10 is chosen to be ball-holder. Player10 is randomly selected from attack zone of team in possession.
 ```markdown
-{:home {:team home :goals 0}
- :away {:team away :goals 0}
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
  :minute 0
  :time 0
  :possession :home
  :zone :attack
  :phase :resume
- :ball-holder {}
+ :ball-holder {player10}
  :log {:home [] :away []}}
 ```
