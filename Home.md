@@ -256,3 +256,26 @@ Zone keyword that represents previous zone in order that is before provided zone
 If provided zone is :goalkeeper, return value will be nil.
 ```
 
+### 10. forward?
+
+Checks if ball is headed in forward direction from team in possession. 
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ zone-begin    keyword     Zone keyword from which ball travels
+ zone-end      keyword     Zone keyword where ball ends
+ opposite?     bool        If zone-end belongs to team in possession or opposite team               
+```
+### Function call
+
+```clojure
+(forward? :midfield :attack true)
+```
+
+### Return value
+Bool value true if ball is headed in forward direction from team in possession, or false if it's not.
+```markdown
+false
+```
