@@ -230,3 +230,29 @@ Zone keyword that represents next zone in order that comes after provided zone.
 :attack
 ```
 
+### 9. prev-zone
+
+Check for zone that is before provided zone
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(prev-zone :midfield)
+```
+
+### Return value
+Zone keyword that represents previous zone in order that is before provided zone.
+```markdown
+:defense
+```
+#### Edge case
+```markdown
+If provided zone is :goalkeeper, return value will be nil.
+```
+
