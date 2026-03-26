@@ -90,7 +90,7 @@ Creates a match map with all informations needed for game-simulation.
 
 ### Parameters
 ```markdown
- Name    Type    Description                        
+ Name         Type    Description                        
 
  home-team    map     Home team map made with function make-team                   
  away-team    map     Away team map made with function make-team                            
@@ -137,5 +137,73 @@ Structure of this map is same as return value of 3. make-match function
 ### Return value
 A map with the following structure is returned.
 ```markdown
-{:new-state new-state :event-duration duration}
+{:new-state new-state :event-duration 4.32}
+```
+
+### 5. calc-avg
+
+Calculates average value of two provided elements.
+
+### Parameters
+```markdown
+ Name    Type    Description                        
+
+ value-1    float     First value of two for calculating their average value                   
+ value-2    float     Second value of two for calculating their average value                             
+```
+### Function call
+
+```clojure
+(calc-avg 1 3)
+```
+
+### Return value
+Float number that is average value of value-1 and value-2.
+```markdown
+2
+```
+
+### 6. closer-value-to-first?
+
+Checks if random generated value(rgv) in function is closer to first of two provided element or not.
+
+### Parameters
+```markdown
+ Name         Type    Description                        
+
+ value-1      int     First value to check if rgv is closer to it or not                   
+ value-2      int     Second provided value                                                
+```
+### Function call
+
+```clojure
+(closer-value-to-first? 85 92)
+```
+
+### Return value
+Bool value true if rgv is closer to first provided value or false if it's not.
+```markdown
+true
+```
+
+### 7. opposite-team
+
+Returns opposite team keyword of provided team keyword.
+
+### Parameters
+```markdown
+ Name    Type       Description                        
+
+ team    keyword    Keyword can be :away or :home                           
+```
+### Function call
+
+```clojure
+(opposite-team :home)
+```
+
+### Return value
+Team keyword that represents home or away team in match.
+```markdown
+:away
 ```
