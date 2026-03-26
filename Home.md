@@ -207,3 +207,26 @@ Team keyword that represents home or away team in match.
 ```markdown
 :away
 ```
+
+### 8. next-zone
+
+Check for zone that comes after provided zone
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(next-zone :midfield)
+```
+
+### Return value
+Zone keyword that represents next zone in order that comes after provided zone.
+```markdown
+:attack
+```
+
