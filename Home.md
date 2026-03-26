@@ -1,47 +1,43 @@
 # Football match simulation in Clojure
 
 # Documentation for used functions
-## 1. Helper functions
+## I Helper functions
 Functions in this namespace are used to do other, important but common things. 
-```markdown
-## make-player
 
-Creates a player map with all relevant football attributes.
+### 1. make-player
+
+Creates a player map with detailed football attributes and initialized match statistics.```
 
 ### Parameters
+```markdown
+ Name            Type    Description                        
 
- Name         Type    Description                 
-
- id          int     Unique player ID             
- name        string  Player name                  
- pace        int     Speed attribute              
- shooting    int     Shooting ability             
- passing     int     Passing ability              
- dribbling   int     Dribbling skill              
- defending   int     Defensive ability            
- goalkeeping int     Goalkeeping skill            
- physical    int     Physical strength            
- vision      int     Playmaking vision            
- stamina     int     Endurance                    
- composure   int     Calmness under pressure      
- crossing    int     Crossing ability             
- tackling    int     Tackling skill               
-
-# # # Returns
+ id              int     Unique player ID                   
+ name            string  Player name                        
+ skill           int     Overall skill rating               
+ goal-keeping    int     Goalkeeping ability                
+ defense         int     Defensive skill                    
+ passing         int     Passing skill                      
+ attack          int     Offensive skill                    
+ handling        int     Goalkeeping handling               
+ reflexes        int     Goalkeeper reflexes                
+ positioning     int     Player positioning                 
+ technique       int     Technical ability                  
+ shot-power      int     Power of shots                     
+ finishing       int     Finishing skill                    
+ strength        int     Physical strength                  
+ speed           int     Running speed                      
+```
+### Function call
 
 ```clojure
-{:id 13
- :name "Dani Alves"
- :pace 85
- :shooting 10
- :passing 80
- :dribbling 82
- :defending 75
- :goalkeeping 10
- :physical 10
- :vision 78
- :stamina 84
- :composure 72
- :crossing 70
- :tackling 88
- :something 72}
+(make-player 13 "Dani Alves" 85 10 80 82 75 10 10 78 84 72 70 88 72)
+```
+### Returns
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating player stats:
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
