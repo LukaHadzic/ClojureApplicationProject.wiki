@@ -356,3 +356,31 @@ Zone keyword that represents zone contained in players map from team map.
 ```markdown
 If provided zone is :penalty-box, return value will be :attack.
 ```
+
+### 14. players-in-zones
+
+Checks for all players contained in provided vector of zones, for provided team.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(players-in-zones el-classico :home [:goalkeeper :attack])
+```
+
+### Return value
+List of all players contained in provided zones, for certain team. Player1, player2, player3, ... are maps structured like return value of helper function 1. make-player.
+```markdown
+(player1 player2 player3 ...)
+```
+#### Edge case
+```markdown
+If provided zone is :penalty-box, function will work like provided zone is :attack for stable match simulation.
+```
