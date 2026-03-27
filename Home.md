@@ -385,7 +385,7 @@ List of all players contained in provided zones, for certain team. Player1, play
 If provided zone is :penalty-box, function will work like provided zone is :attack for stable match simulation.
 ```
 
-### 14. remove-from-zone
+### 15. remove-from-zone
 
 Checks for players in provided vector of zones, and removes player with provided id, if exists.
 
@@ -417,3 +417,5 @@ Map with following structure is returned. Please notice that structure is the sa
  :ball-holder {player10}
  :log {:home [] :away []}}
 ```
+
+
