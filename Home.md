@@ -418,4 +418,29 @@ Map with following structure is returned. Please notice that structure is the sa
  :log {:home [] :away []}}
 ```
 
+### 14. rand-player
 
+Randomly checks for player in provided zone of provided team. Also it randomly may be decided not to choose any of player in zone and return NIL.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack}                      
+```
+### Function call
+
+```clojure
+(rand-player el-classico :home :midfield)
+```
+
+### Return value
+If it's decided to return player from zone, return value will be structured like return value from helper function 1. make-player. If it's decided not to return any player, return value is nil.
+```markdown
+player7
+```
+#### Edge case
+```markdown
+Please notice that provided zone can't be :penalty-box, in that case Exception will be thrown and simmulation will stop.
