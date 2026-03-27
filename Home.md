@@ -384,3 +384,36 @@ List of all players contained in provided zones, for certain team. Player1, play
 ```markdown
 If provided zone is :penalty-box, function will work like provided zone is :attack for stable match simulation.
 ```
+
+### 14. remove-from-zone
+
+Checks for players in provided vector of zones, and removes player with provided id, if exists.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack}
+ id       int         Id of player that needs to be removed                     
+```
+### Function call
+
+```clojure
+(remove-from-zone el-classico :home [:goalkeeper :attack] 3)
+```
+
+### Return value
+Map with following structure is returned. Please notice that structure is the same as return value of helper function 3. make-match, but it differs only in one removed player.
+```markdown
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {player10}
+ :log {:home [] :away []}}
+```
