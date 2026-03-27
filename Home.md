@@ -279,3 +279,80 @@ Bool value true if ball is headed in forward direction from team in possession, 
 ```markdown
 false
 ```
+
+### 11. last-zone?
+
+Checks if provided zone is last in order considering ball direction and team that should have possession after event.
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ zone         keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}
+ is-forward   bool        Is ball direction headed forward from team in possession 
+ opposite?    bool        Is ball headed towards opposite team players                          
+```
+### Function call
+
+```clojure
+(last-zone? :midfield true false)
+```
+
+### Return value
+Bool value true if provided zone is last in order for specific situation, or false if it's not.
+```markdown
+false
+```
+
+### 12. opposite-zone
+
+Checks for zone that is equivalent to provided zone, but in perspective of opposite team.
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(opposite-zone :attack)
+```
+
+### Return value
+Zone keyword that represents opposite zone from provided zone.
+```markdown
+:defense
+```
+
+#### Edge case
+```markdown
+If provided zone is :penalty-box, return value will also be :defense, for stable simulation functioning.
+```
+
+### 13. resolve-player-zone
+
+Checks for zone that can be found in players map (players map is contained in team map). Basically, it is helper function that ensures that players will not be picked from penalty-box zone, rather from attack zone.
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(rasterize-player-zone :defense)
+```
+
+### Return value
+Zone keyword that represents zone contained in players map from team map.
+```markdown
+:defense
+```
+#### Edge case
+```markdown
+If provided zone is :penalty-box, return value will be :attack.
+```
