@@ -433,14 +433,17 @@ Randomly checks for player in provided zone of provided team. Also it randomly m
 ### Function call
 
 ```clojure
-(rand-player el-classico :home :midfield)
+(rand-player el-classico :home :defense)
 ```
 
 ### Return value
-If it's decided to return player from zone, return value will be structured like return value from helper function 1. make-player. If it's decided not to return any player, return value is nil.
+If it's decided to return player, return value will be map structured like return value from helper function 1. make-player. If it's decided not to return any player, return value is nil.
 ```markdown
-player7
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
 ```
 #### Edge case
 ```markdown
-Please notice that provided zone can't be :penalty-box, in that case Exception will be thrown and simmulation will stop.
+Please notice that provided zone can't be :penalty-box, in that case NPE (Null pointer exception) will be thrown and simulation will stop.
