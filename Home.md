@@ -428,7 +428,7 @@ Randomly checks for player in provided zone of provided team. Also it randomly m
 
  state    map         Match map that contains all data of current match state.
  team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
- zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack}                      
+ zone     keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack}                      
 ```
 ### Function call
 
@@ -479,3 +479,36 @@ When player is picked, return value will be map structured like return value fro
 #### Edge case
 ```markdown
 Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
+```
+
+### 18. new-ball-holder
+
+Randomly picks player from randomly picked zone from provided zones of provided team. If there are no players in picked zone, nil is returned. If player is returned, it can't be the same as current ball holder. Function can return nil even if there are players in picked zone.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder el-classico :home [:defense :midfield])
+```
+
+### Return value
+If it's decided to return player, return value will be map structured like return value from helper function 1. make-player. If it's decided not to return any player, or there are no players in picked zone, return value is nil.
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+```markdown
+Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
+```
+
