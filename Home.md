@@ -512,3 +512,32 @@ If it's decided to return player, return value will be map structured like retur
 Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
 ```
 
+### 19. new-ball-holder-safe
+
+Tries to pick player from provided zone of provided team. If zone is empty, or it's randomly decided not to pick any player, funtion will try to pick player from opposite zone of opposite team. If no player is picked in that case, function will try to pick player from next zone in ball direction of provided team, and so on. 
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will try to be picked from     
+ zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder-safe el-classico :home :defense)
+```
+
+### Return value
+Return value will be structured like following map. Opposite? key represents if player is picked from opposite team of team in possession. Value marked with :player key is map structured like return value of helper function 1. make-player.
+```markdown
+{:team :home :zone :defense :opposite? false :player {:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}}
+```
+#### Edge case
+```markdown
+Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
