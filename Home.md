@@ -538,6 +538,3 @@ Return value will be structured like following map. Opposite? key represents if 
 :speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
 :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}}
 ```
-#### Edge case
-```markdown
-Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
