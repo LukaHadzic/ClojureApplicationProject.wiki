@@ -418,7 +418,7 @@ Map with following structure is returned. Please notice that structure is the sa
  :log {:home [] :away []}}
 ```
 
-### 14. rand-player
+### 16. rand-player
 
 Randomly checks for player in provided zone of provided team. Also it randomly may be decided not to choose any of player in zone and return NIL.
 
@@ -447,3 +447,35 @@ If it's decided to return player, return value will be map structured like retur
 #### Edge case
 ```markdown
 Please notice that provided zone can't be :penalty-box, in that case NPE (Null pointer exception) will be thrown and simulation will stop.
+```
+
+### 17. new-ball-holder-resume-game
+
+Randomly checks for player in provided zone of provided team. Chosen player will not be same as current ball-holder. If there are no players in provided zone, function will check for previous zone in order. 
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder-resume-game el-classico :home :defense)
+```
+
+### Return value
+When player is picked, return value will be map structured like return value from helper function 1. make-player.
+
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+```markdown
+Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
