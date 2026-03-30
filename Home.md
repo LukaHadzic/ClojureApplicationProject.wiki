@@ -538,3 +538,46 @@ Return value will be structured like following map. Opposite? key represents if 
 :speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
 :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}}
 ```
+
+### 20. choose-pl-max-attr
+
+Picks player with highest value of provided attribute, from provided collection of players.
+
+### Parameters
+```markdown
+ Name       Type        Description                        
+
+ players    map         Map with players which player with highest value of attribute is picked from
+ attr       keyword     Keyword from set of all skill-related attributes from player map structure (example :finishing, :passing, ...)                
+```
+#### Players map structure
+```markdown
+({:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0} 
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0})
+```
+
+### Function call
+
+```clojure
+(choose-pl-max-attr players :strength)
+```
+
+### Return value
+Return value will be structured like following map. It is the map that represents one player, same as return value from helper function 1. make-player.
+```markdown
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
