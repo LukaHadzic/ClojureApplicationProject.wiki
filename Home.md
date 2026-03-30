@@ -617,13 +617,14 @@ Picks event that will be taken in order to resume game from foul, corner or pena
 ```markdown 
 {:goalkeeper {:pass 1}
    :defense {:pass 1}
-   :midfield {:pass 0.7
-              :shot 0.3}
+   :midfield {:shot 0.3
+              :pass 0.7}
    :attack {:pass 0.25
             :shot 0.75}
-   :corner {:pass 0.95
-            :shot 0.05}
-   :penalty-box {:shot 0.99 :pass 0.01}}
+   :corner {:shot 0.05
+            :pass 0.95}
+   :penalty-box {:pass 0.01
+                 :shot 0.99}}
 ```
 
 ### Parameters
