@@ -582,7 +582,6 @@ Return value will be structured like following map. It is the map that represent
 ```
 #### Edge case
 If some other attribute is provided, different from set of attributes contained in player's map, NPE will be thrown.
-```
 
 ### 21. choose-pl-for-event
 
@@ -608,4 +607,39 @@ Return value will be structured like following map. It is the map that represent
  :handling 10 :reflexes 10 :positioning 88 :technique 86 :shot-power 68 :finishing 82 :strength 60
  :speed 85 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
  :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### 22. choose-foul-event
+
+Picks event that will be taken in order to resume game from foul, corner or penalty. Event pick depends on zone that foul, should be resumed from. Function looks into realiz-possib-map in order to gather probabilities for each event to occur.
+
+#### Event realization probabilities map structure 
+```markdown 
+{:goalkeeper {:pass 1}
+   :defense {:pass 1}
+   :midfield {:pass 0.7
+              :shot 0.3}
+   :attack {:pass 0.25
+            :shot 0.75}
+   :corner {:pass 0.95
+            :shot 0.05}
+   :penalty-box {:shot 0.99 :pass 0.01}}
+```
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ zone     keyword     Keyword that represents zone that event will be taken from i.e. foul will be resumed from                   
+```
+### Function call
+
+```clojure
+(choose-foul-event :attack)
+```
+
+### Return value
+Return value will be keyword that represents event that will occur in order to resume foul.
+```markdown
+:shot
 ```
