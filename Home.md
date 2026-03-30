@@ -580,4 +580,32 @@ Return value will be structured like following map. It is the map that represent
  :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
  :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
 ```
+#### Edge case
+If some other attribute is provided, different from set of attributes contained in player's map, NPE will be thrown.
+```
 
+### 21. choose-pl-for-event
+
+Picks player with highest value of attribute crucial for taking provided event, from team in possession. If event is :shot, :finishing attribute is crucial, an d if event is :pass, :passing attribute is crucial.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ event    keyword     Keyword that represents event that player will make in order to resume game, from set {:shot :pass}                   
+```
+### Function call
+
+```clojure
+(choose-pl-for-event el-classico :shot)
+```
+
+### Return value
+Return value will be structured like following map. It is the map that represents one player, same as return value from helper function 1. make-player.
+```markdown
+{:id 17 :name "Sergio Busquets" :skill 87 :goal-keeping 10 :defense 85 :passing 88 :attack 72
+ :handling 10 :reflexes 10 :positioning 88 :technique 86 :shot-power 68 :finishing 82 :strength 60
+ :speed 85 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
