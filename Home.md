@@ -727,11 +727,42 @@ Used to randomly decide if pass should be good, or it should be intersected by o
 ### Function call
 
 ```clojure
-(pass :midfield :goalkeeper)
+(pass? :midfield :goalkeeper)
 ```
 
 ### Return value
-Return value will be bool value that represents if pass should be good or intersected by opposite team.
+Bool value that represents if pass should be good or intersected by opposite team.
 ```markdown
 true
+```
+
+### 25. out?
+
+Used to randomly decide if pass is sent out of the pitch. Higher the value of passing attribute of player is, lower the chance is for out to happen.
+
+### Parameters
+```markdown
+ Name            Type    Description                        
+
+ ball-holder     map     Player's map that represents current ball-holder (player who sends pass).
+```
+
+#### ball-holder map structure
+```markdown
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(out? ball-holder)
+```
+
+### Return value
+Bool value that represents if pass will end outside the football pitch or not.
+```markdown
+false
 ```
