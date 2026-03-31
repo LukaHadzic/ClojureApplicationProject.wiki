@@ -766,3 +766,27 @@ Bool value that represents if pass will end outside the football pitch or not.
 ```markdown
 false
 ```
+
+### 26. offside
+
+### 27. get-goal-prob
+
+Used to return goal probability based on provided value.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ delta          int         Value that represents difference between shot quality and save quality (both calculated in different function).    
+```
+### Function call
+
+```clojure
+(get-goal-prob 17)
+```
+
+### Return value
+Return value represents goal probability.
+```markdown
+0.6
+```
