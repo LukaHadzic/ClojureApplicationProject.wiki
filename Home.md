@@ -690,3 +690,48 @@ Return value will be keyword that represents zone that pass should end in (persp
 :defense
 ```
 
+### 24. pass?
+
+Used to randomly decide if pass should be good, or it should be intersected by opposite team. Function uses good-pass-possibilities map that contains success probabilities depending on zone pass is sent from and zone pass should end in (it's not the same success rate if pass is sent to attack zone from goalkeeper or from midfield zone).
+
+#### Good pass possibilities map structure 
+```markdown 
+{:goalkeeper {:attack 0.2
+                :midfield 0.75
+                :defense 0.9}
+   :defense {:attack 0.2
+             :midfield 0.75
+             :defense 0.9
+             :goalkeeper 0.95}
+   :midfield {:goalkeeper 0.9
+              :defense 0.9
+              :midfield 0.7
+              :attack 0.4
+              :penalty-box 0.05}
+   :attack {:goalkeeper 0.7
+            :defense 0.5
+            :midfield 0.6
+            :attack 0.33
+            :penalty-box 0.15}
+   :penalty-box {:attack 0.15
+                 :penalty-box 0.15}}
+```
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ zone-begin     keyword     Keyword that represents zone that pass is sent from, in perspective of team in possession.          
+ zone-end       keyword     Keyword that represents zone that pass should end in, in perspective of team in possession.
+```
+### Function call
+
+```clojure
+(pass :midfield :goalkeeper)
+```
+
+### Return value
+Return value will be bool value that represents if pass should be good or intersected by opposite team.
+```markdown
+true
+```
