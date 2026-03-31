@@ -790,3 +790,66 @@ Return value represents goal probability.
 ```markdown
 0.6
 ```
+
+### 28. shot-saved?
+
+When player takes the shot, this function is called. It checks for shooter's attributes relevant to shot quality and goalkeeper's attributes relevant to save quality. After calculation, get-goal-prob helper function is called to gather probability if the shot is saved. After that it's randomly chosen if shot is saved or not.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(shot-saved? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if shot is saved by goalkeeper or not.
+```markdown
+true
+```
+
+### 29. goal?
+
+After it's decided that shot isn't saved, this function is called. It checks for shooter's attributes relevant to shot quality. Greater these attributes are, greater chances for goal are. After calculation, this function calls get-goal-prob function to gather goal probability and randomly chooses if goal occurred.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player
+```
+
+#### Shooter map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(goal? shooter)
+```
+
+### Return value
+Bool value that represents if goal occurred or not.
+```markdown
+false
+``` 
+
