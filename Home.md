@@ -644,3 +644,49 @@ Return value will be keyword that represents event that will occur in order to r
 ```markdown
 :shot
 ```
+
+### 23. choose-pass-end-zone
+
+Used to randomly pick zone that pass should end in, in perspective of team in possession. Function uses pass-possibilities map that contains probabilities for each zone, depending on which zone is pass sent from (it's not the same probability that someone from attack or defense zone will send pass to goalkeeper zone).
+
+#### Pass possibilities map structure 
+```markdown 
+{:goalkeeper {:attack 0.1
+                :defense 0.7
+                :midfield 0.2}
+   :defense {:goalkeeper 0.25
+             :defense 0.30
+             :midfield 0.35
+             :attack 0.1}
+   :midfield {:goalkeeper 0.2
+              :defense 0.3
+              :midfield 0.3
+              :attack 0.15
+              :penalty-box 0.05}
+   :attack {:goalkeeper 0.02
+            :defense 0.08
+            :midfield 0.45
+            :attack 0.25
+            :penalty-box 0.2}
+   :penalty-box {:attack 0.5
+                 :penalty-box 0.5}}
+```
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ from-zone     keyword     Keyword that represents zone that pass is sent from, in perspective of team in possession.                   
+```
+### Function call
+
+```clojure
+(choose-pass-end-zone :midfield)
+```
+
+### Return value
+Return value will be keyword that represents zone that pass should end in (perspective of team in possession), if player (new ball holder) is picked from that zone or if there are any players in that zone that new ball holder can be picked from.
+```markdown
+:defense
+```
+
