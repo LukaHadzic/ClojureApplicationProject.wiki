@@ -952,3 +952,34 @@ Bool value that represents if penalty happened or not.
 ```markdown
 true
 ``` 
+### 33. foul-attack?
+
+This function checks if ball holder is the one who made foul or not.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(foul-attack? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if ball holder made foul or not.
+```markdown
+true
+``` 
