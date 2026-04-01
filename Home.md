@@ -884,3 +884,35 @@ Bool value that represents if ball holder won duel against opposite player or no
 ```markdown
 true
 ``` 
+
+### 31. foul?
+
+This function checks if foul was made in duel event or not. It take strength attributes of ball holder and opposite player and randomly chooses if foul happened. Greater the difference between these two strenght attributes is, geater the chance for foul is.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(foul? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if foul occurred or not.
+```markdown
+false
+``` 
