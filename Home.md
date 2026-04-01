@@ -916,3 +916,39 @@ Bool value that represents if foul occurred or not.
 ```markdown
 false
 ``` 
+
+### 32. penalty?
+
+Checks if foul event happened in penalty-box zone. 
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ state        map         Match map that contains all data of current match state.
+```
+
+#### State map structure
+```markdown
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {player10}
+ :log {:home [] :away []}}
+```
+
+### Function call
+
+```clojure
+(penalty? state)
+```
+
+### Return value
+Bool value that represents if penalty happened or not.
+```markdown
+true
+``` 
