@@ -853,3 +853,34 @@ Bool value that represents if goal occurred or not.
 false
 ``` 
 
+### 30. duel-won?
+
+This function checks if ball holder won duel against opposite player or not. It checks for players attributes relative to duel - strength and speed. Then it randomly chooses if ball holder won duel or not.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(duel-won? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if ball holder won duel against opposite player or not.
+```markdown
+true
+``` 
