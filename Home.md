@@ -1013,6 +1013,38 @@ Bool value that represents if ball holder made foul or not.
 true
 ``` 
 
+### 34. corner?
+
+This function is called when it's decided that shot is saved. It checks if corner happened or not.
+
+### Parameters
+```markdown
+ Name         Type          Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(corner? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if corner happened or not.
+```markdown
+true
+``` 
+
 ## II Event functions
 Functions in this namespace represent events that can happend during match simulation like pass, shot and so on. In this namespace there are also some functions that are used just to update state informations in order match map to be consistent. 
 
