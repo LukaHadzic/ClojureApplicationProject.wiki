@@ -891,7 +891,7 @@ This function checks if foul was made in duel event or not. It take strength att
 
 ### Parameters
 ```markdown
- Name           Type        Description                        
+ Name               Type        Description                        
 
  ball-holder        map         Map that represents player who is in ball possession
  opp-player         map         Map that represents player ball-holder is in duel with
@@ -983,3 +983,51 @@ Bool value that represents if ball holder made foul or not.
 ```markdown
 true
 ``` 
+
+## II Event functions
+Functions in this namespace represent events that can happend during match simulation like pass, shot and so on. In this namespace there are also some functions that are used just to update state informations in order match map to be consistent. 
+
+### 1. update-shot
+
+If it's decided that shot is not saved, this function is called. It updates statistic attributes of ball holder who took the shot, but only in [:possession :team :players :zone], not in :ball-holder. If goal occured, it increments :shots, :shots-on-goal and :goals attributes, and if goal didn't occur, only :shots is incremented.
+
+### Parameters
+```markdown
+ Name        Type        Description                        
+
+ state       map         Match map that contains all data of current match state.    
+ is-goal     int         Integer number, 1 if goal occurred or 0 if didn't.
+```
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [] :away []}}
+```
+
+### Function call
+
+```clojure
+(update-shot el-classico 1)
+```
+
+### Return value
+Match map that contains updated data of player's attributes.
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [] :away []}}
+```
+
