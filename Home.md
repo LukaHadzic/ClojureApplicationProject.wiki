@@ -1074,3 +1074,48 @@ Match map that contains all updated data of match state after event and of playe
  :ball-holder {:id 22 :name "Neymar" ...}
  :log {:home [:goal] :away [:conceded-goal]}}
 ```
+
+### 4. miss
+
+If it's decided that goal didn't occur, this function is called. It only calls event-function 2. finish-shot in order to update relevant information about match state after event, providing :miss as event.
+
+### Parameters
+```markdown
+ Name        Type        Description                        
+
+ state       map         Match map that contains all data of current match state.  
+```
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [] :away []}}
+```
+
+### Function call
+
+```clojure
+(miss el-classico)
+```
+
+### Return value
+Match map that contains all updated data of match state after event and of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute xx
+ :time yy
+ :possession :away
+ :zone :goalkeeper
+ :phase :goal-out
+ :ball-holder {:id 12 :name "Victor Valdes" ...}
+ :log {:home [:miss] :away [:ball-won]}}
+```
+
+
