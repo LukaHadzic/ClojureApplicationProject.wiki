@@ -916,7 +916,7 @@ true
 
 ### 31. foul?
 
-This function checks if foul was made in duel event or not. It take strength attributes of ball holder and opposite player and randomly chooses if foul happened. Greater the difference between these two strenght attributes is, geater the chance for foul is.
+This function checks if foul was made in duel event or not. It takes strength attributes of ball holder and opposite player and randomly chooses if foul happened. Greater the difference between these two strenght attributes is, geater the chance for foul is.
 
 ### Parameters
 ```markdown
@@ -1019,7 +1019,7 @@ This function is called when it's decided that shot is saved. It checks if corne
 
 ### Parameters
 ```markdown
- Name         Type          Description                        
+ Name           Type        Description                        
 
  shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
  goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
@@ -1043,6 +1043,143 @@ This function is called when it's decided that shot is saved. It checks if corne
 Bool value that represents if corner happened or not.
 ```markdown
 true
+``` 
+
+### 35. catch?
+
+This function is called when it's decided that shot is saved. It checks if goalkeeper caught the ball when shot is saved.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(catch? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if goalkeeper caught the ball when shot is saved.
+```markdown
+true
+``` 
+
+### 36. inc-events 
+
+This function increments values of corresponding keys provided that represent some of player's statistic parameters. It only updates this attributes in collection of players in team, for example in [:home :team :players :attack]. 
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ state        map         Match map that contains all data of current match state.  
+ team         keyword     Keyword from set {:home :away} that represents team that player is into
+ player-id    int		  Integer number that represents id of player whose attributes should be incremented
+ events       vector      Vector of attribute keywords from set {:goals :shots :duels :shots-on-target :duels-won :fouls ...} that should be incremented
+```
+#### State map structure 
+```markdown
+{:home {:team away-team :goals 0}
+ :away {:team {... :attack [... {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :away
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}
+ :log {:home [] :away []}}
+```
+### Function call
+
+```clojure
+(inc-events el-classico :away 22 [:duels :duels-won])
+```
+
+### Return value
+Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:home {:team away-team :goals 0}
+ :away {:team {... :attack [... {:id 22 :name "Neymar" :duels 1 :duels-won 1 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :away
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}
+ :log {:home [] :away []}}
+``` 
+
+### 37. get-card-prob
+
+Used to return map of probabilities for yellow and red card based on provided value. 
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ delta          int         Value that represents how aggressive foul was.    
+```
+### Function call
+
+```clojure
+(get-card-prob 27)
+```
+
+### Return value
+Return value that represents map of card probabilities.
+```markdown
+{:red 0.15
+ :yellow 0.35}
+```
+
+### 38. should-get-card? 
+
+This function checks if player who fouled opponent should get card and if so, which one. It takes strength, speed and technique attributes of ball holder and opposite player and calculates how aggressive foul was. After gathering card probabilities from 37. get-card-prob helper function, it randomly decides if player should get card and if so, which one.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ fouled-player      map         Map that represents player who fouled opponent
+ opp-player         map         Map that represents player who is fouled
+```
+
+#### Fouled player and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(should-get-card? fouled-player opp-player)
+```
+
+### Return value
+Map that represents if player got card and which one.
+```markdown
+{:get-card? true :card :red}
+``` 
+#### Edge case 
+If player didn't get any card, return value looks like this:
+```markdown
+{:get-card? false :card nil}
 ``` 
 
 ## II Event functions
