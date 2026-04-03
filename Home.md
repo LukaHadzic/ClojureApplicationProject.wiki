@@ -1018,7 +1018,7 @@ If it's decided that shot is not saved, this function is called. It updates stat
 ```
 
 ### Return value
-Match map that contains updated data of player's attributes.
+Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
 {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 0}
  :away {:team away-team :goals 0}
@@ -1031,3 +1031,46 @@ Match map that contains updated data of player's attributes.
  :log {:home [] :away []}}
 ```
 
+### 2. finish-shot
+
+This function is called after it's decided that shot isn't saved, to update state information. If goal occurred - :possession is set to opposite team from team in possession, :zone to :attack, :phase to :resume, new ball holder is picked from :attack zone of opposite team, relevant shooter's statistic attributes are updated, also :goals attribute of scoring team and relevant logs are written. If goal didn't occur, that means that shooter missed and ball ended outside the pitch - :possession is set to opposite team from team in possession, :zone to :goalkeeper, :phase to :goal-out, new ball holder is goalkeeper of opposite team, relevant shooter's statistic attributes are updated and relevant logs are written. 
+
+### Parameters
+```markdown
+ Name      Type        Description                        
+
+ state     map         Match map that contains all data of current match state.     
+ event     keyword     Keyword that represents how shot ended, from set {:goal :miss}.
+```
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [] :away []}}
+```
+
+### Function call
+
+```clojure
+(finish-shot el-classico goal)
+```
+
+### Return value
+Match map that contains all updated data of match state after event and of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 1}
+ :away {:team away-team :goals 0}
+ :minute xx
+ :time yy
+ :possession :away
+ :zone :attack
+ :phase :resume
+ :ball-holder {:id 22 :name "Neymar" ...}
+ :log {:home [:goal] :away [:conceded-goal]}}
+```
