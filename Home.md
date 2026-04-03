@@ -768,6 +768,35 @@ false
 ```
 
 ### 26. offside
+Used to randomly decide if offside happened. Function looks into map of possibilities for offside to occur (map called offside-chances), depending of zone pass is sent from.
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ zone-from     keyword     Keyword that represents zone pass is sent from.
+```
+
+#### offside-chances map structure
+```markdown
+{:goalkeeper 0.2
+   :defense 0.15
+   :midfield 0.1
+   :attack 0.2
+   :penalty-box 0.3}
+```
+
+### Function call
+
+```clojure
+(offside? defense)
+```
+
+### Return value
+Bool value that represents if pass will end as offside or not.
+```markdown
+false
+```
 
 ### 27. get-goal-prob
 
