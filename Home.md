@@ -1359,4 +1359,193 @@ Match map that contains all updated data of match state after event and of playe
  :log {:home [... :miss] :away [... :ball-won]}}
 ```
 
+### 5. shot-saved
+
+This function is called when it's decided that shot is saved by the goalkeeper. It checks if ball gone out of the pitch after save (next will be corner event), if goalkeeper caught the ball, or ball just bounced to some other player. Function updates all relevant match state data to ensure that there will be no not valid or outdated informations.
+
+### Parameters
+```markdown
+ Name       Type        Description                        
+
+ state      map          Match map that contains all data of current match state
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(shot-saved el-classico)
+```
+
+### Return value
+Match map that contains all updated data of match state and player's attributes after event. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute xx
+ :time yy
+ :possession :away
+ :zone :goalkeeper
+ :phase :goalkeeper
+ :ball-holder {:id 12 :name "Victor Valdes" saves 1 ...}
+ :log {:home [... :miss] :away [... :shot-saved]}}
+``` 
+
+### 6. shot
+
+This function is called when player takes a shot. It just have to navigate match map to corresponding function, based on results of helper functions responsible for game logic. If it's decided that shot is saved this function calls event's function 4. shot-saved, if it's decided that goal happened, it calls event's function 5. goal and so on. At the end, it uses helper's function 4. wrap-return, to return time duration of shot, which is gathered using event's function ??? get-shot-duration. 
+
+### Parameters
+```markdown
+ Name       Type        Description                        
+
+ state      map          Match map that contains all data of current match state
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(shot el-classico)
+```
+
+### Return value
+Match map that contains all updated data of match state and player's attributes after event. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
+ :away {:team away-team :goals 0}
+ :minute xx
+ :time yy
+ :possession :away
+ :zone :goalkeeper
+ :phase :goalkeeper
+ :ball-holder {:id 12 :name "Victor Valdes" saves 1 ...}
+ :log {:home [... :miss] :away [... :shot-saved]}}
+ :event-duration 1.100417295632937}
+``` 
+
+### 7. update-pass
+
+This function updates statistic attributes of ball holder who played the pass, but only in [:possession :team :players :zone], not in :ball-holder. If pass is good, it increments :passes and :good-passes attributes, and if it's bad, only :passes is incremented.
+
+### Parameters
+```markdown
+ Name            Type         Description                        
+
+ state           map          Match map that contains all data of current match state
+ is-pass-good?   bool         True if pass is good and false if it's not
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(update-pass el-classico true)
+```
+
+### Return value
+Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. Also, please note that logs are not written in this function, it only updates player's statistic attributes. 
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+``` 
+
+### 8. finish-pass
+
+This function just updates all of match state map attributes, depending if pass was good or not. If pass was good, :possession stays the same, :zone, :phase and :ball-holder are changed with data provided when calling function. In team in possession's log is written :pass. If pass wasn't good, :possession is changed to opposite team, :zone, :phase and :ball-holder are changed with data provided when calling function. In team in possession's log is written :pass-ball-won, and in team who lost the ball log is written :pass-ball-lost. 
+
+### Parameters
+```markdown
+ Name              Type         Description                        
+
+ state             map          Match map that contains all data of current match state
+ pass-end-team     keyword      Keyword from set {:home :away} that represents new team in possession  
+ pass-end-zone     keyword      Keyword that represents zone next ball holder is located in
+ pass-end-player   map          Map that represents one player, same as return value from helper function 1. make-player
+ is-pass-good?     bool         True if pass is good and false if it's not
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+#### Pass-end-player map structure
+```markdown
+{:id 10 :name "Karim Benzema" :skill 87 :goal-keeping 10 :defense 45 :passing 78 :attack 88
+ :handling 10 :reflexes 10 :positioning 85 :technique 88 :shot-power 90 :finishing 82 :strength 82
+ :speed 78 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(finish-pass el-classico :home :attack pass-end-player true)
+```
+
+### Return value
+Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. Also, please note that logs are not written in this function, it only updates player's statistic attributes. 
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 10 :name "Karim Benzema" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+``` 
+
 
