@@ -1548,4 +1548,146 @@ Match map that contains updated data of player's attributes. Note that :ball-hol
  :log {:home [...] :away [...]}}
 ``` 
 
+### 9. resume-good-pass
+
+This function forces good pass - it's used to resume game, on kick off. At the end, it uses helper's function 4. wrap-return, to return time duration of pass, which is gathered using event's function ??? get-pass-duration.
+
+### Parameters
+```markdown
+ Name         Type         Description                        
+
+ state        map          Match map that contains all data of current match state
+ zone-end     keyword      Keyword that represents zone where pass will end, and next ball holder is located in
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(resume-good-pass el-classico :attack)
+```
+
+### Return value
+Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
+```markdown
+{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 10 :name "Karim Benzema" ...}
+ :log {:home [... :pass] :away [...]}}
+ :event-duration 0.700415379132937}
+``` 
+#### Edge case 
+```markdown
+If provided zone-end attribute is :penalty-box, it's the same as the :attack zone is provided.
+```
+
+### 10. handle-good-pass
+
+If it's decided that pass should be good, that is checked again in this function. If player from team in possession is picked for new ball holder it means that pass was good, and this function calls events function 8. finish-pass in combination with helper function 4. wrap-return in order to end pass event and return proper value. 
+
+### Parameters
+```markdown
+ Name         Type         Description                        
+
+ state        map          Match map that contains all data of current match state
+ zone-end     keyword      Keyword that represents zone where pass should end, and next ball holder should be located in
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(handle-good-pass el-classico :attack)
+```
+
+### Return value
+Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
+```markdown
+{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 10 :name "Karim Benzema" ...}
+ :log {:home [... :pass] :away [...]}}
+ :event-duration 0.700415379132937}
+``` 
+
+### 11. handle-bad-pass
+
+If it's decided that pass should be bad, that is checked again in this function. If player from opposite team from team in possession is picked for new ball holder it means that pass was bad for sure, and this function calls events function 8. finish-pass in combination with helper function 4. wrap-return in order to end pass event and return proper value. If no player from opposite team from team in possession is picked for new ball holder, pass was actually good, and function calls previously mentioned functions.
+
+### Parameters
+```markdown
+ Name         Type         Description                        
+
+ state        map          Match map that contains all data of current match state
+ zone-end     keyword      Keyword that represents zone where pass should end, and next ball holder should be located in
+```
+
+#### State map structure
+```markdown
+{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :home
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}
+ :log {:home [...] :away [...]}}
+```
+
+### Function call
+
+```clojure
+(handle-bad-pass el-classico :attack)
+```
+
+### Return value
+Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
+```markdown
+{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 0 ...}]} :goals 0}
+ :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :away
+ :zone :defense
+ :phase :defense
+ :ball-holder {:id 13 :name "Dani Alves" ...}
+ :log {:home [... :pass-ball-lost] :away [... :pass-ball-won]}}
+ :event-duration 0.756713529132937}
+``` 
+
 
