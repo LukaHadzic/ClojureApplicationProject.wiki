@@ -1434,7 +1434,7 @@ This function is called when player takes a shot. It just have to navigate match
 ```
 
 ### Return value
-Match map that contains all updated data of match state and player's attributes after event. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - shot. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
 {:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
