@@ -1093,7 +1093,7 @@ This function increments values of corresponding keys provided that represent so
 #### State map structure 
 ```markdown
 {:home {:team away-team :goals 0}
- :away {:team {... :attack [... {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}]} :goals 0}
+ :away {:team ... :players {... :attack [... {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :away
@@ -1112,7 +1112,7 @@ This function increments values of corresponding keys provided that represent so
 Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
 {:home {:team away-team :goals 0}
- :away {:team {... :attack [... {:id 22 :name "Neymar" :duels 1 :duels-won 1 ...}]} :goals 0}
+ :away {:team ... :players {... :attack [... {:id 22 :name "Neymar" :duels 1 :duels-won 1 ...}]} :goals 0}
  :minute x
  :time y
  :possession :away
@@ -1198,7 +1198,7 @@ If it's decided that shot is not saved, this function is called. It updates stat
 ```
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute 0
  :time 0
@@ -1218,7 +1218,7 @@ If it's decided that shot is not saved, this function is called. It updates stat
 ### Return value
 Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute 0
  :time 0
@@ -1242,7 +1242,7 @@ This function is called after it's decided that shot isn't saved, to update stat
 ```
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute x
  :time y
@@ -1262,7 +1262,7 @@ This function is called after it's decided that shot isn't saved, to update stat
 ### Return value
 Match map that contains all updated data of match state after event and of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 1}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 1}
  :away {:team away-team :goals 0}
  :minute xx
  :time yy
@@ -1285,7 +1285,7 @@ If it's decided that goal occurred, this function is called. It only calls event
 ```
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute x
  :time y
@@ -1305,7 +1305,7 @@ If it's decided that goal occurred, this function is called. It only calls event
 ### Return value
 Match map that contains all updated data of match state after event and of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 1}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 1 ...}]} :goals 1}
  :away {:team away-team :goals 0}
  :minute xx
  :time yy
@@ -1328,7 +1328,7 @@ If it's decided that goal didn't occur, this function is called. It only calls e
 ```
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute x
  :time y
@@ -1348,7 +1348,7 @@ If it's decided that goal didn't occur, this function is called. It only calls e
 ### Return value
 Match map that contains all updated data of match state after event and of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute xx
  :time yy
@@ -1372,8 +1372,8 @@ This function is called when it's decided that shot is saved by the goalkeeper. 
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1392,7 +1392,7 @@ This function is called when it's decided that shot is saved by the goalkeeper. 
 ### Return value
 Match map that contains all updated data of match state and player's attributes after event. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute xx
  :time yy
@@ -1416,8 +1416,8 @@ This function is called when player takes a shot. It just have to navigate match
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 0 :shots-on-goal 0 :goals 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1436,7 +1436,7 @@ This function is called when player takes a shot. It just have to navigate match
 ### Return value
 Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - shot. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
 ```markdown
-{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
+{:new-state {:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :shots 1 :shots-on-goal 1 :goals 0 ...}]} :goals 0}
  :away {:team away-team :goals 0}
  :minute xx
  :time yy
@@ -1462,8 +1462,8 @@ This function updates statistic attributes of ball holder who played the pass, b
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1482,8 +1482,8 @@ This function updates statistic attributes of ball holder who played the pass, b
 ### Return value
 Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. Also, please note that logs are not written in this function, it only updates player's statistic attributes. 
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1510,8 +1510,8 @@ This function just updates all of match state map attributes, depending if pass 
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1537,8 +1537,8 @@ This function just updates all of match state map attributes, depending if pass 
 ### Return value
 Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. Also, please note that logs are not written in this function, it only updates player's statistic attributes. 
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1562,8 +1562,8 @@ This function forces good pass - it's used to resume game, on kick off. At the e
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1582,8 +1582,8 @@ This function forces good pass - it's used to resume game, on kick off. At the e
 ### Return value
 Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
 ```markdown
-{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:new-state {:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1612,8 +1612,8 @@ If it's decided that pass should be good, that is checked again in this function
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1632,8 +1632,8 @@ If it's decided that pass should be good, that is checked again in this function
 ### Return value
 Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
 ```markdown
-{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:new-state {:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 1 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1658,8 +1658,8 @@ If it's decided that pass should be bad, that is checked again in this function.
 
 #### State map structure
 ```markdown
-{:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 0 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :home
@@ -1678,8 +1678,8 @@ If it's decided that pass should be bad, that is checked again in this function.
 ### Return value
 Match map that contains all updated data of match state and player's attributes after event, wrapped in bigger map that also have information about duration of happened event - pass. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed. 
 ```markdown
-{:new-state {:home {:team {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 0 ...}]} :goals 0}
- :away {:team {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
+{:new-state {:home {:team ... :players {... :attack [... {:id 11 :name "Gareth Bale" :passes 1 :good-passes 0 ...}]} :goals 0}
+ :away {:team ... :players {... :goalkeeper [... {:id 12 :name "Victor Valdes" :saves 0 ...}]} :goals 0}
  :minute x
  :time y
  :possession :away
@@ -1689,5 +1689,3 @@ Match map that contains all updated data of match state and player's attributes 
  :log {:home [... :pass-ball-lost] :away [... :pass-ball-won]}}
  :event-duration 0.756713529132937}
 ``` 
-
-
