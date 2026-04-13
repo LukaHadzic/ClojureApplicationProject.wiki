@@ -1,1 +1,1180 @@
-Helper namespace
+## I Helper functions
+Functions in this namespace are used to do other, important but common things. 
+
+### 1. make-player
+
+Creates a player map with detailed football attributes and initialized match statistics.
+
+### Parameters
+```markdown
+ Name            Type    Description                        
+
+ id              int     Unique player ID                   
+ name            string  Player name                        
+ skill           int     Overall skill rating               
+ goal-keeping    int     Goalkeeping ability                
+ defense         int     Defensive skill                    
+ passing         int     Passing skill                      
+ attack          int     Offensive skill                    
+ handling        int     Goalkeeping handling               
+ reflexes        int     Goalkeeper reflexes                
+ positioning     int     Player positioning                 
+ technique       int     Technical ability                  
+ shot-power      int     Power of shots                     
+ finishing       int     Finishing skill                    
+ strength        int     Physical strength                  
+ speed           int     Running speed                      
+```
+### Function call
+
+```clojure
+(make-player 13 "Dani Alves" 85 10 80 82 75 10 10 78 84 72 70 88 72)
+```
+### Return value
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating player stats:
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### 2. make-team
+
+Creates a team map with informations about team name, formation, players in zones, empty map of kicked players by default.
+
+### Parameters
+```markdown
+ Name             Type    Description                        
+                
+ name             string  Player name                        
+ players-in-zones map     Map of zones and players                   
+```
+#### Players-in-zones map structure
+```markdown
+{:zone [players-in-zone]}
+
+Example: 
+{:goalkeeper [player1]
+:defense [player2 player3]
+...}
+Where player1, player2, player3, ... are maps, created with make-player function
+```
+### Function call
+
+```clojure
+(make-team "Real Madrid" 
+{:goalkeeper [player1]
+ :defense [player2 player3 player4 player5]
+ :midfield [player6 player7 player8]
+ :attack [player9 player10 player11]})
+```
+### Return value
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for storing kicked players and keeping information about initial formation.
+```markdown
+{:name "Real Madrid" 
+:formation {:goalkeeper 1 :defense 4 :midfield 3 :attack 3} 
+:players {:goalkeeper [player1]
+:defense [player2 player3 player4 player5]
+:midfield [player6 player7 player8]
+:attack [player9 player10 player11]}}
+:kicked-players {}}
+```
+
+### 3. make-match
+
+Creates a match map with all informations needed for game-simulation.
+
+### Parameters
+```markdown
+ Name         Type    Description                        
+
+ home-team    map     Home team map made with function make-team                   
+ away-team    map     Away team map made with function make-team                            
+```
+### Function call
+
+```clojure
+(make-match home-team-map away-team-map)
+```
+
+### Return value
+A map with the following structure is returned. Please notice that map contains key-value pairs that will be used later, for calculating time, distinguishing different states and calculating team-stats. Also, notice that player10 is chosen to be ball-holder. Player10 is randomly selected from attack zone of team in possession.
+```markdown
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {player10}
+ :log {:home [] :away []}}
+```
+
+### 4. wrap-return
+
+This function wraps provided arguments into return map that is after used for program flow.
+
+### Parameters
+```markdown
+ Name             Type    Description                        
+                
+ new-state        map     Match map created after one event in game simulation is finished                     
+ duration         float   Time duration of game event that occured in seconds                  
+```
+#### New-state structure
+Structure of this map is same as return value of 3. make-match function
+
+### Function call
+
+```clojure
+(wrap-return new-state 4.32)
+```
+### Return value
+A map with the following structure is returned.
+```markdown
+{:new-state new-state :event-duration 4.32}
+```
+
+### 5. calc-avg
+
+Calculates average value of two provided elements.
+
+### Parameters
+```markdown
+ Name    Type    Description                        
+
+ value-1    float     First value of two for calculating their average value                   
+ value-2    float     Second value of two for calculating their average value                             
+```
+### Function call
+
+```clojure
+(calc-avg 1 3)
+```
+
+### Return value
+Float number that is average value of value-1 and value-2.
+```markdown
+2
+```
+
+### 6. closer-value-to-first?
+
+Checks if random generated value(rgv) in function is closer to first of two provided element or not.
+
+### Parameters
+```markdown
+ Name         Type    Description                        
+
+ value-1      int     First value to check if rgv is closer to it or not                   
+ value-2      int     Second provided value                                                
+```
+### Function call
+
+```clojure
+(closer-value-to-first? 85 92)
+```
+
+### Return value
+Bool value true if rgv is closer to first provided value or false if it's not.
+```markdown
+true
+```
+
+### 7. opposite-team
+
+Returns opposite team keyword of provided team keyword.
+
+### Parameters
+```markdown
+ Name    Type       Description                        
+
+ team    keyword    Keyword can be :away or :home                           
+```
+### Function call
+
+```clojure
+(opposite-team :home)
+```
+
+### Return value
+Team keyword that represents home or away team in match.
+```markdown
+:away
+```
+
+### 8. next-zone
+
+Check for zone that comes after provided zone
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(next-zone :midfield)
+```
+
+### Return value
+Zone keyword that represents next zone in order that comes after provided zone.
+```markdown
+:attack
+```
+
+### 9. prev-zone
+
+Check for zone that is before provided zone
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(prev-zone :midfield)
+```
+
+### Return value
+Zone keyword that represents previous zone in order that is before provided zone.
+```markdown
+:defense
+```
+#### Edge case
+```markdown
+If provided zone is :goalkeeper, return value will be nil.
+```
+
+### 10. forward?
+
+Checks if ball is headed in forward direction from team in possession. 
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ zone-begin    keyword     Zone keyword from which ball travels
+ zone-end      keyword     Zone keyword where ball ends
+ opposite?     bool        If zone-end belongs to team in possession or opposite team               
+```
+### Function call
+
+```clojure
+(forward? :midfield :attack true)
+```
+
+### Return value
+Bool value true if ball is headed in forward direction from team in possession, or false if it's not.
+```markdown
+false
+```
+
+### 11. last-zone?
+
+Checks if provided zone is last in order considering ball direction and team that should have possession after event.
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ zone         keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}
+ is-forward   bool        Is ball direction headed forward from team in possession 
+ opposite?    bool        Is ball headed towards opposite team players                          
+```
+### Function call
+
+```clojure
+(last-zone? :midfield true false)
+```
+
+### Return value
+Bool value true if provided zone is last in order for specific situation, or false if it's not.
+```markdown
+false
+```
+
+### 12. opposite-zone
+
+Checks for zone that is equivalent to provided zone, but in perspective of opposite team.
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(opposite-zone :attack)
+```
+
+### Return value
+Zone keyword that represents opposite zone from provided zone.
+```markdown
+:defense
+```
+
+#### Edge case
+```markdown
+If provided zone is :penalty-box, return value will also be :defense, for stable simulation functioning.
+```
+
+### 13. resolve-player-zone
+
+Checks for zone that can be found in players map (players map is contained in team map). Basically, it is helper function that ensures that players will not be picked from penalty-box zone, rather from attack zone.
+
+### Parameters
+```markdown
+ Name    Type        Description                        
+
+ zone    keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack :penalty-box}                             
+```
+### Function call
+
+```clojure
+(rasterize-player-zone :defense)
+```
+
+### Return value
+Zone keyword that represents zone contained in players map from team map.
+```markdown
+:defense
+```
+#### Edge case
+```markdown
+If provided zone is :penalty-box, return value will be :attack.
+```
+
+### 14. players-in-zones
+
+Checks for all players contained in provided vector of zones, for provided team.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(players-in-zones el-classico :home [:goalkeeper :attack])
+```
+
+### Return value
+List of all players contained in provided zones, for certain team. Player1, player2, player3, ... are maps structured like return value of helper function 1. make-player.
+```markdown
+(player1 player2 player3 ...)
+```
+#### Edge case
+```markdown
+If provided zone is :penalty-box, function will work like provided zone is :attack for stable match simulation.
+```
+
+### 15. remove-from-zone
+
+Checks for players in provided vector of zones, and removes player with provided id, if exists.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack}
+ id       int         Id of player that needs to be removed                     
+```
+### Function call
+
+```clojure
+(remove-from-zone el-classico :home [:goalkeeper :attack] 3)
+```
+
+### Return value
+Map with following structure is returned. Please notice that structure is the same as return value of helper function 3. make-match, but it differs only in one removed player.
+```markdown
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {player10}
+ :log {:home [] :away []}}
+```
+
+### 16. rand-player
+
+Randomly checks for player in provided zone of provided team. Also it randomly may be decided not to choose any of player in zone and return NIL.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zone     keyword     Zone keyword from set {:goalkeeper :defense :midfield :attack}                      
+```
+### Function call
+
+```clojure
+(rand-player el-classico :home :defense)
+```
+
+### Return value
+If it's decided to return player, return value will be map structured like return value from helper function 1. make-player. If it's decided not to return any player, return value is nil.
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+```markdown
+Please notice that provided zone can't be :penalty-box, in that case NPE (Null pointer exception) will be thrown and simulation will stop.
+```
+
+### 17. new-ball-holder-resume-game
+
+Randomly checks for player in provided zone of provided team. Chosen player will not be same as current ball-holder. If there are no players in provided zone, function will check for previous zone in order. 
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder-resume-game el-classico :home :defense)
+```
+
+### Return value
+When player is picked, return value will be map structured like return value from helper function 1. make-player.
+
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+```markdown
+Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
+```
+
+### 18. new-ball-holder
+
+Randomly picks player from randomly picked zone from provided zones of provided team. If there are no players in picked zone, nil is returned. If player is returned, it can't be the same as current ball holder. Function can return nil even if there are players in picked zone.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will be picked from     
+ zones    vector      Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder el-classico :home [:defense :midfield])
+```
+
+### Return value
+If it's decided to return player, return value will be map structured like return value from helper function 1. make-player. If it's decided not to return any player, or there are no players in picked zone, return value is nil.
+```markdown
+{:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+```markdown
+Please notice if provided zone is :penalty-box, function will work same as :attack zone is provided.
+```
+
+### 19. new-ball-holder-safe
+
+Tries to pick player from provided zone of provided team. If zone is empty, or it's randomly decided not to pick any player, funtion will try to pick player from opposite zone of opposite team. If no player is picked in that case, function will try to pick player from next zone in ball direction of provided team, and so on. 
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ team     keyword     Keyword from set {:home :away} that represents team players will try to be picked from     
+ zone     keyword     Vector of zone keywords from set {:goalkeeper :defense :midfield :attack :penalty-box}                      
+```
+### Function call
+
+```clojure
+(new-ball-holder-safe el-classico :home :defense)
+```
+
+### Return value
+Return value will be structured like following map. Opposite? key represents if player is picked from opposite team of team in possession. Value marked with :player key is map structured like return value of helper function 1. make-player.
+```markdown
+{:team :home :zone :defense :opposite? false :player {:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}}
+```
+
+### 20. choose-pl-max-attr
+
+Picks player with highest value of provided attribute, from provided collection of players.
+
+### Parameters
+```markdown
+ Name       Type        Description                        
+
+ players    map         Map with players which player with highest value of attribute is picked from
+ attr       keyword     Keyword from set of all skill-related attributes from player map structure (example :finishing, :passing, ...)                
+```
+#### Players map structure
+```markdown
+({:id 13 :name "Dani Alves" :skill 85 :goal-keeping 10 :defense 75 :passing 80 :attack 82
+:handling 10 :reflexes 12 :positioning 78 :technique 84 :shot-power 72 :finishing 70 :strength 88
+:speed 90 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+:duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0} 
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0})
+```
+
+### Function call
+
+```clojure
+(choose-pl-max-attr players :strength)
+```
+
+### Return value
+Return value will be structured like following map. It is the map that represents one player, same as return value from helper function 1. make-player.
+```markdown
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+#### Edge case
+If some other attribute is provided, different from set of attributes contained in player's map, NPE will be thrown.
+
+### 21. choose-pl-for-event
+
+Picks player with highest value of attribute crucial for taking provided event, from team in possession. If event is :shot, :finishing attribute is crucial, an d if event is :pass, :passing attribute is crucial.
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ state    map         Match map that contains all data of current match state.
+ event    keyword     Keyword that represents event that player will make in order to resume game, from set {:shot :pass}                   
+```
+### Function call
+
+```clojure
+(choose-pl-for-event el-classico :shot)
+```
+
+### Return value
+Return value will be structured like following map. It is the map that represents one player, same as return value from helper function 1. make-player.
+```markdown
+{:id 17 :name "Sergio Busquets" :skill 87 :goal-keeping 10 :defense 85 :passing 88 :attack 72
+ :handling 10 :reflexes 10 :positioning 88 :technique 86 :shot-power 68 :finishing 82 :strength 60
+ :speed 85 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### 22. choose-foul-event
+
+Picks event that will be taken in order to resume game from foul, corner or penalty. Event pick depends on zone that foul, should be resumed from. Function looks into realiz-possib-map in order to gather probabilities for each event to occur.
+
+#### Event realization probabilities map structure 
+```markdown 
+{:goalkeeper {:pass 1}
+   :defense {:pass 1}
+   :midfield {:shot 0.3
+              :pass 0.7}
+   :attack {:pass 0.25
+            :shot 0.75}
+   :corner {:shot 0.05
+            :pass 0.95}
+   :penalty-box {:pass 0.01
+                 :shot 0.99}}
+```
+
+### Parameters
+```markdown
+ Name     Type        Description                        
+
+ zone     keyword     Keyword that represents zone that event will be taken from i.e. foul will be resumed from                   
+```
+### Function call
+
+```clojure
+(choose-foul-event :attack)
+```
+
+### Return value
+Return value will be keyword that represents event that will occur in order to resume foul.
+```markdown
+:shot
+```
+
+### 23. choose-pass-end-zone
+
+Used to randomly pick zone that pass should end in, in perspective of team in possession. Function uses pass-possibilities map that contains probabilities for each zone, depending on which zone is pass sent from (it's not the same probability that someone from attack or defense zone will send pass to goalkeeper zone).
+
+#### Pass possibilities map structure 
+```markdown 
+{:goalkeeper {:attack 0.1
+                :defense 0.7
+                :midfield 0.2}
+   :defense {:goalkeeper 0.25
+             :defense 0.30
+             :midfield 0.35
+             :attack 0.1}
+   :midfield {:goalkeeper 0.2
+              :defense 0.3
+              :midfield 0.3
+              :attack 0.15
+              :penalty-box 0.05}
+   :attack {:goalkeeper 0.02
+            :defense 0.08
+            :midfield 0.45
+            :attack 0.25
+            :penalty-box 0.2}
+   :penalty-box {:attack 0.5
+                 :penalty-box 0.5}}
+```
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ from-zone     keyword     Keyword that represents zone that pass is sent from, in perspective of team in possession.                   
+```
+### Function call
+
+```clojure
+(choose-pass-end-zone :midfield)
+```
+
+### Return value
+Return value will be keyword that represents zone that pass should end in (perspective of team in possession), if player (new ball holder) is picked from that zone or if there are any players in that zone that new ball holder can be picked from.
+```markdown
+:defense
+```
+
+### 24. pass?
+
+Used to randomly decide if pass should be good, or it should be intersected by opposite team. Function uses good-pass-possibilities map that contains success probabilities depending on zone pass is sent from and zone pass should end in (it's not the same success rate if pass is sent to attack zone from goalkeeper or from midfield zone).
+
+#### Good pass possibilities map structure 
+```markdown 
+{:goalkeeper {:attack 0.2
+                :midfield 0.75
+                :defense 0.9}
+   :defense {:attack 0.2
+             :midfield 0.75
+             :defense 0.9
+             :goalkeeper 0.95}
+   :midfield {:goalkeeper 0.9
+              :defense 0.9
+              :midfield 0.7
+              :attack 0.4
+              :penalty-box 0.05}
+   :attack {:goalkeeper 0.7
+            :defense 0.5
+            :midfield 0.6
+            :attack 0.33
+            :penalty-box 0.15}
+   :penalty-box {:attack 0.15
+                 :penalty-box 0.15}}
+```
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ zone-begin     keyword     Keyword that represents zone that pass is sent from, in perspective of team in possession.          
+ zone-end       keyword     Keyword that represents zone that pass should end in, in perspective of team in possession.
+```
+### Function call
+
+```clojure
+(pass? :midfield :goalkeeper)
+```
+
+### Return value
+Bool value that represents if pass should be good or intersected by opposite team.
+```markdown
+true
+```
+
+### 25. out?
+
+Used to randomly decide if pass is sent out of the pitch. Higher the value of passing attribute of player is, lower the chance is for out to happen.
+
+### Parameters
+```markdown
+ Name            Type    Description                        
+
+ ball-holder     map     Player's map that represents current ball-holder (player who sends pass).
+```
+
+#### ball-holder map structure
+```markdown
+{:id 22 :name "Neymar" :skill 87 :goal-keeping 10 :defense 50 :passing 84 :attack 88
+ :handling 10 :reflexes 10 :positioning 84 :technique 94 :shot-power 86 :finishing 60 :strength 90
+ :speed 65 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(out? ball-holder)
+```
+
+### Return value
+Bool value that represents if pass will end outside the football pitch or not.
+```markdown
+false
+```
+
+### 26. offside
+Used to randomly decide if offside happened. Function looks into map of possibilities for offside to occur (map called offside-chances), depending of zone pass is sent from.
+
+### Parameters
+```markdown
+ Name          Type        Description                        
+
+ zone-from     keyword     Keyword that represents zone pass is sent from.
+```
+
+#### offside-chances map structure
+```markdown
+{:goalkeeper 0.2
+   :defense 0.15
+   :midfield 0.1
+   :attack 0.2
+   :penalty-box 0.3}
+```
+
+### Function call
+
+```clojure
+(offside? defense)
+```
+
+### Return value
+Bool value that represents if pass will end as offside or not.
+```markdown
+false
+```
+
+### 27. get-goal-prob
+
+Used to return goal probability based on provided value.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ delta          int         Value that represents difference between shot quality and save quality (both calculated in different function).    
+```
+### Function call
+
+```clojure
+(get-goal-prob 17)
+```
+
+### Return value
+Return value represents goal probability.
+```markdown
+0.6
+```
+
+### 28. shot-saved?
+
+When player takes the shot, this function is called. It checks for shooter's attributes relevant to shot quality and goalkeeper's attributes relevant to save quality. After calculation, get-goal-prob helper function is called to gather probability if the shot is saved. After that it's randomly chosen if shot is saved or not.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(shot-saved? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if shot is saved by goalkeeper or not.
+```markdown
+true
+```
+
+### 29. goal?
+
+After it's decided that shot isn't saved, this function is called. It checks for shooter's attributes relevant to shot quality. Greater these attributes are, greater chances for goal are. After calculation, this function calls get-goal-prob function to gather goal probability and randomly chooses if goal occurred.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player
+```
+
+#### Shooter map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(goal? shooter)
+```
+
+### Return value
+Bool value that represents if goal occurred or not.
+```markdown
+false
+``` 
+
+### 30. duel-won?
+
+This function checks if ball holder won duel against opposite player or not. It checks for players attributes relative to duel - strength and speed. Then it randomly chooses if ball holder won duel or not.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(duel-won? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if ball holder won duel against opposite player or not.
+```markdown
+true
+``` 
+
+### 31. foul?
+
+This function checks if foul was made in duel event or not. It takes strength attributes of ball holder and opposite player and randomly chooses if foul happened. Greater the difference between these two strenght attributes is, geater the chance for foul is.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(foul? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if foul occurred or not.
+```markdown
+false
+``` 
+
+### 32. penalty?
+
+Checks if foul event happened in penalty-box zone. 
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ state        map         Match map that contains all data of current match state.
+```
+
+#### State map structure
+```markdown
+{:home {:team home-team :goals 0}
+ :away {:team away-team :goals 0}
+ :minute 0
+ :time 0
+ :possession :home
+ :zone :attack
+ :phase :resume
+ :ball-holder {player10}
+ :log {:home [] :away []}}
+```
+
+### Function call
+
+```clojure
+(penalty? state)
+```
+
+### Return value
+Bool value that represents if penalty happened or not.
+```markdown
+true
+``` 
+### 33. foul-attack?
+
+This function checks if ball holder is the one who made foul or not.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ ball-holder        map         Map that represents player who is in ball possession
+ opp-player         map         Map that represents player ball-holder is in duel with
+```
+
+#### Ball-holder and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(foul-attack? ball-holder opp-player)
+```
+
+### Return value
+Bool value that represents if ball holder made foul or not.
+```markdown
+true
+``` 
+
+### 34. corner?
+
+This function is called when it's decided that shot is saved. It checks if corner happened or not.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(corner? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if corner happened or not.
+```markdown
+true
+``` 
+
+### 35. catch?
+
+This function is called when it's decided that shot is saved. It checks if goalkeeper caught the ball when shot is saved.
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ shooter        map         Map that represents player who takes a shot, structured same as return value of helper function 1. make-player    
+ goalkeeper     map         Map that represents goalkeeper, same as return value of helper function 1. make-player
+
+```
+#### Shooter and goalkeeper map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(catch? shooter goalkeeper)
+```
+
+### Return value
+Bool value that represents if goalkeeper caught the ball when shot is saved.
+```markdown
+true
+``` 
+
+### 36. inc-events 
+
+This function increments values of corresponding keys provided that represent some of player's statistic parameters. It only updates this attributes in collection of players in team, for example in [:home :team :players :attack]. 
+
+### Parameters
+```markdown
+ Name         Type        Description                        
+
+ state        map         Match map that contains all data of current match state.  
+ team         keyword     Keyword from set {:home :away} that represents team that player is into
+ player-id    int		  Integer number that represents id of player whose attributes should be incremented
+ events       vector      Vector of attribute keywords from set {:goals :shots :duels :shots-on-target :duels-won :fouls ...} that should be incremented
+```
+#### State map structure 
+```markdown
+{:home {:team away-team :goals 0}
+ :away {:team ... :players {... :attack [... {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :away
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}
+ :log {:home [] :away []}}
+```
+### Function call
+
+```clojure
+(inc-events el-classico :away 22 [:duels :duels-won])
+```
+
+### Return value
+Match map that contains updated data of player's attributes. Note that :ball-holder map isn't updated - those statistic attributes are not relevant and also not needed.
+```markdown
+{:home {:team away-team :goals 0}
+ :away {:team ... :players {... :attack [... {:id 22 :name "Neymar" :duels 1 :duels-won 1 ...}]} :goals 0}
+ :minute x
+ :time y
+ :possession :away
+ :zone :attack
+ :phase :attack
+ :ball-holder {:id 22 :name "Neymar" :duels 0 :duels-won 0 ...}
+ :log {:home [] :away []}}
+``` 
+
+### 37. get-card-prob
+
+Used to return map of probabilities for yellow and red card based on provided value. 
+
+### Parameters
+```markdown
+ Name           Type        Description                        
+
+ delta          int         Value that represents how aggressive foul was.    
+```
+### Function call
+
+```clojure
+(get-card-prob 27)
+```
+
+### Return value
+Return value that represents map of card probabilities.
+```markdown
+{:red 0.15
+ :yellow 0.35}
+```
+
+### 38. should-get-card? 
+
+This function checks if player who fouled opponent should get card and if so, which one. It takes strength, speed and technique attributes of ball holder and opposite player and calculates how aggressive foul was. After gathering card probabilities from 37. get-card-prob helper function, it randomly decides if player should get card and if so, which one.
+
+### Parameters
+```markdown
+ Name               Type        Description                        
+
+ fouled-player      map         Map that represents player who fouled opponent
+ opp-player         map         Map that represents player who is fouled
+```
+
+#### Fouled player and opp-player map structure
+```markdown
+{:id 21 :name "Pedro" :skill 85 :goal-keeping 10 :defense 55 :passing 80 :attack 84
+ :handling 10 :reflexes 10 :positioning 82 :technique 86 :shot-power 85 :finishing 70 :strength 88
+ :speed 70 :saves 0 :passes 0 :good-passes 0 :shots 0 :shots-on-goal 0 :goals 0
+ :duels 0 :duels-won 0 :crosses 0 :offsides 0 :fouls 0 :yellow-cards 0 :red-card 0}
+```
+
+### Function call
+
+```clojure
+(should-get-card? fouled-player opp-player)
+```
+
+### Return value
+Map that represents if player got card and which one.
+```markdown
+{:get-card? true :card :red}
+``` 
+#### Edge case 
+If player didn't get any card, return value looks like this:
+```markdown
+{:get-card? false :card nil}
+``` 
