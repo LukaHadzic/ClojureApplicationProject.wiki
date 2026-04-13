@@ -1,5 +1,3 @@
-# Football match simulation in Clojure
-
 # Documentation for used functions
 ## I Helper functions
 Functions in this namespace are used to do other, important but common things. 
